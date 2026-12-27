@@ -1,0 +1,25 @@
+
+{
+  "manifest_version": 3,
+  "name": "MeetInsight AI",
+  "version": "1.0.0",
+  "description": "Consent-based meeting audio capture and participant event tracking.",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://meet.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "MeetInsight AI",
+    "default_popup": "popup.html"
+  }
+}

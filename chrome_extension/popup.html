@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MeetInsight AI</title>
+
+    <style>
+        body {
+            width: 340px;
+            padding: 18px;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .status {
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        .info {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 16px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .consent input {
+            flex-shrink: 0;
+            width: 17px;
+            height: 17px;
+            margin: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        #startBtn {
+            background: #2563eb;
+            color: white;
+        }
+
+        #stopBtn {
+            background: #dc2626;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        #message {
+            font-size: 12px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>MeetInsight AI</h2>
+
+    <div class="card">
+        <strong>Meeting Status</strong>
+        <div id="meetingStatus" class="status">
+            Checking meeting...
+        </div>
+        <div id="meetingDetails" class="info"></div>
+    </div>
+
+    <div class="card">
+        <strong>Audio Information</strong>
+
+        <div class="info">
+            <p>Audio Source: Google Meet browser tab</p>
+            <p>Format: WebM / Opus</p>
+            <p>Purpose: Transcription and meeting analysis</p>
+            <p>Audio Retention: Maximum 7 days</p>
+        </div>
+    </div>
+
+    <div class="consent">
+        <input type="checkbox" id="consentCheck">
+
+        <label for="consentCheck">
+            I confirm that all meeting participants have
+            been informed and have consented to audio recording.
+        </label>
+    </div>
+
+    <button id="startBtn" disabled>
+        Start Recording
+    </button>
+
+    <button id="stopBtn" disabled>
+        Stop Recording
+    </button>
+
+    <div id="message">
+        Please wait while we check your meeting.
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>
